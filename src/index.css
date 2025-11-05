@@ -1,0 +1,398 @@
+/* ===============================
+   GLOBAL STYLES - Male Fashion
+   Author: Safi Ullah
+   =============================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #222;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+.display-center {
+  display: flex;
+  justify-content: center;
+}
+
+/* ========== GLOBAL CONTAINER ========== */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ========== HEADER TOP TEXT ========== */
+.top-txt {
+  background-color: #111;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 10px 0;
+}
+
+.top-txt .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sing_in_up a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.sing_in_up a:hover {
+  color: #e63946;
+}
+
+/* ========== NAVBAR ========== */
+
+nav {
+  width: 100%;
+  background: linear-gradient(90deg, #9c8fb9 0%, #7470b1 100%);
+  box-shadow: 0 3px 8px rgba(146, 129, 129, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+}
+
+.nav-logo img {
+  width: 140px;
+  filter: brightness(0) invert(1); /* makes logo white if it's dark */
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #f5f5f5;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: #e63946;
+  left: 0;
+  bottom: -4px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #66a375;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-icon:hover {
+  transform: rotate(90deg);
+}
+
+/* ========== NAVBAR RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  width: 100%;
+  height: 90vh;
+  background: url("https://i.postimg.cc/4N0pVxGJ/hero-banner.webp") center/cover
+    no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  letter-spacing: 1px;
+}
+
+.hero-content p {
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.hero-content button {
+  margin-top: 20px;
+  background: #e63946;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-content button:hover {
+  background: #c72534;
+}
+
+/* ========== COLLECTION SECTION ========== */
+#collection {
+  padding: 80px 0;
+  background-color: #fff;
+}
+
+.collections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.content,
+.content2,
+.content3 {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.content:hover,
+.content2:hover,
+.content3:hover {
+  transform: translateY(-5px);
+}
+
+.img-content,
+.img-content2,
+.img-content3 {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: #fff;
+}
+
+.img-content button,
+.img-content2 button,
+.img-content3 button {
+  background-color: #fff;
+  color: #222;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.img-content button:hover {
+  background-color: #e63946;
+  color: #fff;
+}
+
+/* ========== NEWS SECTION ========== */
+#news {
+  padding: 80px 0;
+  background-color: #f9f9f9;
+}
+
+.news-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.news-heading p {
+  color: #e63946;
+  font-weight: 600;
+}
+
+.news-heading h2 {
+  font-size: 2rem;
+  color: #222;
+}
+
+.l-news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.l-news img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.l-news h4 {
+  font-size: 1.1rem;
+  margin: 10px 0;
+}
+
+.l-news a {
+  color: #e63946;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.l-news a:hover {
+  text-decoration: underline;
+}
+
+/* ========== CONTACT SECTION ========== */
+#contact {
+  padding: 80px 0;
+  background: #fff;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.map iframe {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-txt h1 {
+  color: #e63946;
+  margin-bottom: 10px;
+}
+
+.form-details input,
+.form-details textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+
+.form-details button {
+  background-color: #e63946;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.form-details button:hover {
+  background-color: #c72534;
+}
+
+/* ========== FOOTER SECTION ========== */
+footer {
+  background-color: #111;
+  color: #bbb;
+  padding-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  padding-bottom: 30px;
+}
+
+.footer-container h4 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer-container a {
+  display: block;
+  color: #bbb;
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.footer-container a:hover {
+  color: #e63946;
+}
+
+.footer-container img {
+  max-width: 120px;
+}
+
+.f-design {
+  border-top: 1px solid #333;
+  text-align: center;
+  padding: 15px 0;
+  background-color: #0a0a0a;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .contact {
+    flex-direction: column;
+  }
+}

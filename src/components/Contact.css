@@ -1,0 +1,188 @@
+/* 🌐 General Section Styling */
+.contact-section {
+  background-color: #f8f9fa;
+  padding: 60px 20px;
+}
+
+/* 🏷 Header */
+.contact-header {
+  text-align: center;
+  width: 100%;
+  margin: 0 auto 60px;
+}
+
+.contact-header h1 {
+  font-size: 2.4rem;
+  color: #222;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.contact-header p {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 🧭 Main Layout */
+.contact-main {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* 📝 Form Styling */
+.contact-form {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  width: 100%;
+}
+
+.contact-form h3 {
+  font-size: 1.5rem;
+  color: #222;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.form-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.contact-form .shop-btn {
+  margin-top: 0.5rem;
+  padding: 16px 32px;
+  font-size: 1rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* 🗺 Right Column */
+.contact-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+/* 🌍 Map */
+.contact-map {
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* 📇 Info Card */
+.contact-info-card {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.contact-info-card h3 {
+  font-size: 1.5rem;
+  color: #222;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.contact-info-sections h4 {
+  color: #222;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.contact-info-sections p {
+  color: #666;
+  line-height: 1.7;
+}
+
+.contact-info-sections a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+/* 🔗 Quick Links Section */
+.contact-quick-links {
+  max-width: 1100px;
+  margin: 60px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding-top: 40px;
+  border-top: 1px solid #eee;
+}
+
+.quick-link-card {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.quick-link-card h4 {
+  color: #222;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.quick-link-card p {
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.quick-link-card a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .contact-main {
+    flex-direction: column;
+  }
+
+  .contact-form,
+  .contact-info-column {
+    width: 100%;
+  }
+}

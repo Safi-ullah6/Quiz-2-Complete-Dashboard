@@ -1,0 +1,93 @@
+footer {
+  background-color: #111;
+  color: #fff;
+  padding-top: 60px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Footer container layout */
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  padding: 0 40px 60px;
+}
+
+.footer-logo {
+  width: 140px;
+  margin-bottom: 20px;
+}
+
+.footer-cards {
+  width: 160px;
+  margin-top: 20px;
+}
+
+.footer-container p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Column titles */
+.footer-container h4 {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 15px;
+  position: relative;
+  font-weight: 600;
+}
+
+/* Links */
+.footer-container a {
+  display: block;
+  color: #bbb;
+  text-decoration: none;
+  font-size: 14px;
+  margin: 8px 0;
+  transition: all 0.3s ease;
+}
+
+.footer-container a:hover {
+  color: #e63946;
+  transform: translateX(5px);
+}
+
+/* Newsletter Section */
+.content_4 hr {
+  border: none;
+  border-bottom: 2px solid #e63946;
+  width: 60px;
+  margin-top: 10px;
+}
+
+/* Bottom footer */
+.f-design {
+  background-color: #000;
+  padding: 15px 0;
+  text-align: center;
+  border-top: 1px solid #222;
+}
+
+.f-design-txt p {
+  color: #888;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.f-design-txt p:hover {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    padding: 0 20px 40px;
+  }
+  .footer-container h4 {
+    font-size: 16px;
+  }
+  .footer-container a {
+    font-size: 13px;
+  }
+}

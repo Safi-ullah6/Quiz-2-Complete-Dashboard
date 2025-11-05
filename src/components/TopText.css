@@ -1,0 +1,31 @@
+.top-txt {
+  background-color: #f8f8f8;
+  padding: 10px 0;
+  font-size: 14px;
+  text-align: center;
+  color: #333;
+}
+
+.head.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 15px;
+}
+
+.head-txt p {
+  margin: 0;
+}
+
+.sign_in_up a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: 500;
+}
+
+.sign_in_up a:hover {
+  text-decoration: underline;
+}

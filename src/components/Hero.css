@@ -1,0 +1,110 @@
+/* 🌟 Hero Section */
+
+#home {
+  width: 100%;
+  background-color: #fff;
+  padding: 40px 0;
+}
+
+.home_page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 20px;
+}
+
+.home_img img {
+  width: 500px;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Text Section */
+.home_txt {
+  max-width: 500px;
+}
+
+.home_txt .collections {
+  color: #007bff;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.home_txt h2 {
+  font-size: 2.5rem;
+  color: #222;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.home_label p {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+/* Button */
+.shop-btn {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.shop-btn a {
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+.shop-btn:hover {
+  color: #fff;
+  background-color: #0056b3;
+}
+
+/* Social Icons */
+.home_social_icons {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+}
+
+.home_social_icons a {
+  color: #333;
+  font-size: 22px;
+  transition: color 0.3s ease;
+}
+
+.home_social_icons a:hover {
+  color: #007bff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home_page {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .home_txt h2 {
+    font-size: 2rem;
+  }
+
+  .home_img img {
+    width: 100%;
+  }
+}
