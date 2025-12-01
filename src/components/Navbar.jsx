@@ -46,6 +46,7 @@ import "./Navbar.css";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(true);
   const [token, setToken] = useState(localStorage.getItem("token"));
+  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -58,6 +59,40 @@ const Navbar = () => {
       window.removeEventListener("authChange", onAuthChange);
     };
   }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    const checkAdmin = async () => {
+      const t = localStorage.getItem("token");
+      if (!t) {
+        if (mounted) setIsAdmin(false);
+        return;
+      }
+      try {
+        const res = await fetch("/api/dashboard", { headers: { Authorization: `Bearer ${t}` } });
+        if (!res.ok) {
+          if (res.status === 401 || res.status === 404) {
+            localStorage.removeItem("token");
+            try {
+              window.dispatchEvent(new Event("authChange"));
+            } catch { }
+            if (mounted) setToken(null);
+          }
+          if (mounted) setIsAdmin(false);
+          return;
+        }
+        const d = await res.json();
+        if (mounted) setIsAdmin(Boolean(d.user && d.user.role === "admin"));
+      } catch (err) {
+        if (mounted) setIsAdmin(false);
+      }
+    };
+
+    checkAdmin();
+    return () => {
+      mounted = false;
+    };
+  }, [token]);
 
   return (
     <nav className="navbar">
@@ -121,6 +156,13 @@ const Navbar = () => {
             </>
           ) : (
             <>
+              {isAdmin && (
+                <li>
+                  <Link to="/admin/products" onClick={() => setIsOpen(true)}>
+                    Manage Products
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/dashboard" onClick={() => setIsOpen(true)}>
                   Dashboard

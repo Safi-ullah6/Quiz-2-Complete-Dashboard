@@ -71,9 +71,16 @@ router.post("/login", async (req, res) => {
     if (!match)
       return res.status(401).json({ error: "Incorrect email or password" });
 
+    const JWT_SECRET = process.env.JWT_SECRET || (() => {
+      console.warn(
+        "Warning: JWT_SECRET not set in environment. Using development fallback. Set JWT_SECRET in .env for production."
+      );
+      return "dev-secret-change-me";
+    })();
+
     const token = jwt.sign(
       { id: user._id, email: user.email },
-      process.env.JWT_SECRET,
+      JWT_SECRET,
       { expiresIn: "7d" }
     );
 

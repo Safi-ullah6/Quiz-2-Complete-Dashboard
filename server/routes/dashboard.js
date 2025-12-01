@@ -14,7 +14,7 @@ router.get("/dashboard", auth, async (req, res) => {
     if (!userId) return res.status(401).json({ error: "Not authorized" });
 
     const user = await User.findById(userId)
-      .select("name email createdAt")
+      .select("name email createdAt role")
       .exec();
     if (!user) return res.status(404).json({ error: "User not found" });
 
@@ -24,6 +24,7 @@ router.get("/dashboard", auth, async (req, res) => {
         name: user.name,
         email: user.email,
         createdAt: user.createdAt,
+        role: user.role,
       },
     });
   } catch (err) {

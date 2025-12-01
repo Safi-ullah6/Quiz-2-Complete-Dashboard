@@ -1,11 +1,23 @@
 import dotenv from "dotenv";
-dotenv.config();
+import path from "path";
+import { fileURLToPath } from "url";
+
+// Load .env from the server folder first; if MONGODB_URI isn't set,
+// also attempt to load the project's root .env (monorepo layout).
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.resolve(__dirname, ".env") });
+if (!process.env.MONGODB_URI) {
+  dotenv.config({ path: path.resolve(__dirname, "..", ".env") });
+}
 
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.js";
 import dashboardRoutes from "./routes/dashboard.js";
+import productsRoutes from "./routes/products.js";
+import adminRoutes from "./routes/admin.js";
 
 const PORT = process.env.PORT || 4000;
 
@@ -19,6 +31,8 @@ async function start() {
   // Mount API routes
   app.use("/api", authRoutes);
   app.use("/api", dashboardRoutes);
+  app.use("/api/products", productsRoutes);
+  app.use("/api/admin", adminRoutes);
 
   // Generic 404
   app.use((req, res) => {

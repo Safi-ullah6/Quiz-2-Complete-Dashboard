@@ -29,6 +29,7 @@
 
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Toaster } from "sonner";
 
 import TopText from "./components/TopText";
 import Navbar from "./components/Navbar";
@@ -46,6 +47,9 @@ import Dashboard from "./pages/Dashboard";
 import About from "./pages/About";
 import Services from "./pages/Services";
 import Home from "./pages/Home";
+import AdminProducts from "./pages/AdminProducts";
+import AdminProductForm from "./pages/AdminProductForm";
+import AdminRoute from "./components/AdminRoute";
 
 function HomePage() {
   return (
@@ -61,6 +65,7 @@ function HomePage() {
 function App() {
   return (
     <Router>
+      <Toaster position="top-right" richColors />
       <Navbar />
 
       <Routes>
@@ -75,6 +80,30 @@ function App() {
             <PrivateRoute>
               <Dashboard />
             </PrivateRoute>
+          }
+        />
+        <Route
+          path="/admin/products"
+          element={
+            <AdminRoute>
+              <AdminProducts />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/products/new"
+          element={
+            <AdminRoute>
+              <AdminProductForm />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/products/edit/:id"
+          element={
+            <AdminRoute>
+              <AdminProductForm />
+            </AdminRoute>
           }
         />
         <Route path="/about" element={<About />} />
